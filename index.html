@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abel — Frontend & UI</title>
+  <meta name="description" content="Портфолио Абела: современные сайты под ключ — от идеи и дизайна до публикации." />
+
+  <style>
+    :root {
+      --bg-main: #f5f5f7;
+      --bg-elevated: #ffffff;
+      --text-main: #111111;
+      --text-muted: #6e6e73;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --border-soft: rgba(0, 0, 0, 0.08);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --transition-fast: 0.2s ease;
+      --max-width: 1120px;
+    }
+
+    body.dark {
+      --bg-main: #050509;
+      --bg-elevated: #15151a;
+      --text-main: #f5f5f7;
+      --text-muted: #9a9aa0;
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    /* NAV */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      background: linear-gradient(
+          to bottom,
+          rgba(245, 245, 247, 0.9),
+          rgba(245, 245, 247, 0.7),
+          transparent
+        );
+    }
+    body.dark header {
+      background: linear-gradient(
+          to bottom,
+          rgba(5, 5, 9, 0.9),
+          rgba(5, 5, 9, 0.7),
+          transparent
+        );
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 20%, #ffffff, #d0d0d7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .logo-mark span {
+      font-size: 18px;
+    }
+
+    .logo-text {
+      line-height: 1.1;
+    }
+
+    .logo-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-link {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: var(--text-main);
+    }
+    body.dark .nav-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-telegram {
+      border-radius: var(--radius-pill);
+      padding: 7px 16px;
+      border: 1px solid var(--border-soft);
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition-fast), box-shadow var(--transition-fast),
+        transform var(--transition-fast), border-color var(--transition-fast),
+        color var(--transition-fast);
+    }
+
+    .header-telegram span {
+      font-size: 16px;
+      transform: translateY(1px);
+    }
+
+    .header-telegram:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      border-color: rgba(0, 0, 0, 0.16);
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    body.dark .header-telegram:hover {
+      background: rgba(21, 21, 26, 0.98);
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 9px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0a84ff, #0071e3);
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 113, 227, 0.55);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 22px 55px rgba(0, 113, 227, 0.7);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 12px 25px rgba(0, 113, 227, 0.6);
+    }
+
+    .theme-switch {
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        box-shadow var(--transition-fast), transform var(--transition-fast),
+        color var(--transition-fast);
+      backdrop-filter: blur(18px);
+    }
+    body.dark .theme-switch {
+      background: rgba(21, 21, 26, 0.9);
+    }
+
+    .theme-switch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #ffc800;
+      box-shadow: 0 0 0 4px rgba(255, 200, 0, 0.28);
+    }
+
+    .theme-switch:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      border-color: rgba(0, 0, 0, 0.16);
+      color: var(--text-main);
+    }
+
+    /* LAYOUT  */
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    section {
+      margin-top: 48px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+    }
+
+    .hero {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      padding: 28px 26px 26px;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 36px);
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, #0071e3, #0a84ff, #64d2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .link-soft {
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-soft span {
+      font-size: 16px;
+      transform: translateY(1px);
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* PROJECTS */
+
+    .section-headline {
+      font-size: 22px;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-pill {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .project-title {
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .project-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-footer {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .project-link {
+      text-decoration: none;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skills-card {
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .skills-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .skills-list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+    }
+
+    .skills-list li {
+      margin-bottom: 3px;
+    }
+
+    /* ABOUT & CONTACT */
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .about-text {
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .about-text p {
+      margin: 0 0 10px;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .contact-link {
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .qr-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .qr-item img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 40px auto 0;
+      padding: 0 20px 30px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-side {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding-inline: 16px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .card {
+        padding: 22px 18px 18px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+      .qr-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="dark">
+  <div class="page">
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-mark"><span>A</span></div>
+          <div class="logo-text">
+            <div class="logo-title">Abel</div>
+            <div class="logo-sub">Frontend · UI/UX</div>
+          </div>
+        </div>
+
+        <nav>
+          <div class="nav-links">
+            <button class="nav-link" data-scroll="#hero">Главная</button>
+            <button class="nav-link" data-scroll="#projects">Проекты</button>
+            <button class="nav-link" data-scroll="#skills">Навыки</button>
+            <button class="nav-link" data-scroll="#about">Обо мне</button>
+            <button class="nav-link" data-scroll="#contacts">Контакты</button>
+          </div>
+          <div class="nav-actions">
+            <a href="https://t.me/asyamana" target="_blank" class="header-telegram">
+              Telegram <span>↗</span>
+            </a>
+            <button class="theme-switch" id="themeToggle">
+              <div class="theme-switch-dot"></div>
+              <span>Светлая / тёмная</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="hero" class="hero">
+        <div class="card">
+          <h1 class="hero-title">
+            Делаю аккуратные и живые сайты
+            <span class="hero-highlight">под конкретных людей и задачи.</span>
+          </h1>
+          <p class="hero-text">
+            От первой идеи до публикации на хостинге. Я собираю проекты как
+            цельный продукт: дизайн, верстка, анимации, подключение сервисов и
+            поддержка после запуска.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">Frontend · HTML · CSS · JS</span>
+            <span class="badge">UI/UX · Анимации</span>
+            <span class="badge">Лендинги · Сайты-визитки</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary" data-scroll="#contacts">Обсудить проект</button>
+            <a href="#projects" class="link-soft">
+              Смотреть работы <span>↘</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-tagline">
+            Частный разработчик с фокусом на аккуратную верстку, читаемый код
+            и ощущение «дорогого» интерфейса.
+          </div>
+          <div class="card">
+            <div class="hero-tagline" style="margin-bottom: 6px;">Текущий стек</div>
+            <div class="hero-stack">
+              <span>HTML5</span>·
+              <span>Modern CSS</span>·
+              <span>JavaScript</span>·
+              <span>Firebase</span>·
+              <span>GitHub Pages</span>·
+              <span>Figma</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2 class="section-headline">Выбранные проекты</h2>
+        <p class="section-sub">
+          Сайты, где я отвечал и за визуал, и за структуру, и за техническую реализацию.
+        </p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-pill">Коммерческий сайт</div>
+            <div class="project-title">ZENMEBEL — мебель на заказ</div>
+            <div class="project-desc">
+              Одностраничный сайт-визитка для мастера по мебели. Чистый
+              минималистичный дизайн, акцент на реальные работы, кнопка звонка
+              и быстрый доступ к Instagram.
+            </div>
+            <div class="project-meta">
+              <span>Landing · Portfolio</span>
+              <span>•</span>
+              <span>HTML · CSS · JS</span>
+              <span>•</span>
+              <span>GitHub Pages</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://zenmebel.github.io/" target="_blank" class="project-link">
+                Открыть сайт ↗
+              </a>
+              <span>Мебель на заказ · Гомель</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-pill">Личный проект</div>
+            <div class="project-title">Asyaman — закрытый дневник для двоих</div>
+            <div class="project-desc">
+              Персональная мини-соцсеть: желания, мысли, письма и
+              разделы «для нас двоих». Авторизация через Firebase,
+              анимации, собственный визуальный стиль и продуманная структура.
+            </div>
+            <div class="project-meta">
+              <span>Web-приложение</span>
+              <span>•</span>
+              <span>HTML · CSS · JS · Firebase</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://asyaman.com" target="_blank" class="project-link">
+                Открыть сайт ↗
+              </a>
+              <span>Личный закрытый проект</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <h2 class="section-headline">Чем я могу быть полезен</h2>
+        <p class="section-sub">
+          Я не просто «делаю верстку», а закрываю проект под ключ: от макета до хостинга.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skills-card">
+            <div class="skills-title">Frontend & верстка</div>
+            <ul class="skills-list">
+              <li>Адаптивные сайты под телефон и десктоп</li>
+              <li>Чистый HTML, современный CSS, аккуратный JS</li>
+              <li>Анимации, плавный скролл, интерактив</li>
+            </ul>
+          </div>
+          <div class="skills-card">
+            <div class="skills-title">Дизайн и UX</div>
+            <ul class="skills-list">
+              <li>Структура страниц, сценарии пользователя</li>
+              <li>Минималистичный «дорогой» визуал</li>
+              <li>Подбор шрифтов и цветовых решений</li>
+            </ul>
+          </div>
+          <div class="skills-card">
+            <div class="skills-title">Запуск & поддержка</div>
+            <ul class="skills-list">
+              <li>Размещение на GitHub Pages / хостинге</li>
+              <li>Подключение домена и базовая SEO-подготовка</li>
+              <li>Доработки и развитие проекта после запуска</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT + CONTACT -->
+      <section id="about">
+        <h2 class="section-headline">Обо мне</h2>
+        <p class="section-sub">
+          Я подхожу к сайтам как к личным историям — за каждым стоит конкретный человек.
+        </p>
+
+        <div class="about-layout">
+          <div class="about-text">
+            <p>
+              Меня зовут Абел. Я работаю на стыке дизайна и разработки: мне
+              важно, чтобы сайт был не только красивым, но и живым, быстрым и
+              понятным для человека, ради которого он создаётся.
+            </p>
+            <p>
+              Люблю аккуратный минимализм, нуар-настроения и «дорогие» интерфейсы без
+              лишнего шума. Часто собираю проекты для конкретных людей: мастеров,
+              творческих специалистов, закрытых личных историй.
+            </p>
+            <p>
+              Если вам нужен сайт, который будет чувствоваться личным и продуманным —
+              с удовольствием обсудим задачу и соберём что-то ваше.
+            </p>
+          </div>
+
+          <div id="contacts" class="contact-card">
+            <div class="contact-row">
+              <div class="contact-label">Telegram</div>
+              <a href="https://t.me/asyamana" target="_blank" class="contact-link">
+                @asyamana
+              </a>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Почта</div>
+              <a href="mailto:melqabel@gmail.com" class="contact-link">
+                melqabel@gmail.com
+              </a>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Instagram</div>
+              <a href="https://www.instagram.com/asyaman_09" target="_blank" class="contact-link">
+                @asyaman_09
+              </a>
+            </div>
+
+            <div class="qr-grid">
+              <div class="qr-item">
+                <div class="contact-label">QR · Telegram</div>
+                <img src="qr-telegram.png" alt="QR-код Telegram @asyamana" />
+              </div>
+              <div class="qr-item">
+                <div class="contact-label">QR · Instagram</div>
+                <img src="qr-instagram.png" alt="QR-код Instagram @asyaman_09" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Abel. Личный портфолио-сайт.</span>
+      <span>Доступен для коммерческих проектов и коллабораций.</span>
+    </footer>
+  </div>
+
+  <script>
+    // скролл по кнопкам навигации
+    document.querySelectorAll("[data-scroll]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const target = el.getAttribute("data-scroll");
+        const block = document.querySelector(target);
+        if (!block) return;
+        window.scrollTo({
+          top: block.offsetTop - 72,
+          behavior: "smooth",
+        });
+      });
+    });
+
+    // переключатель темы
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+
+    function applyTheme(mode) {
+      if (mode === "light") {
+        body.classList.remove("dark");
+      } else {
+        body.classList.add("dark");
+      }
+    }
+
+    // читаем тему из localStorage
+    const saved = localStorage.getItem("portfolio-theme");
+    if (saved === "light" || saved === "dark") {
+      applyTheme(saved);
+    } else {
+      // по умолчанию тёмная
+      body.classList.add("dark");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const next = body.classList.contains("dark") ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("portfolio-theme", next);
+    });
+
+    // год в футере
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
